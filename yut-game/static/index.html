@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>윷놀이 (Alpha)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 메인 -->
+  <section id="scr-main" class="screen">
+    <div class="card hero">
+      <div class="logo">윷놀이<span class="alpha">ALPHA</span></div>
+      <p class="sub">최대 4인 · 2:2 팀전 · 빽도 룰</p>
+      <label class="field">
+        <span>닉네임</span>
+        <input id="name-input" maxlength="10" placeholder="닉네임" autocomplete="off">
+      </label>
+      <div class="stack">
+        <button class="btn big primary" id="btn-online">🌐 온라인</button>
+        <button class="btn big" id="btn-bot">🤖 봇전</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 온라인 메뉴 -->
+  <section id="scr-online" class="screen">
+    <div class="card">
+      <button class="link back" data-go="main">← 뒤로</button>
+      <h2>온라인</h2>
+      <button class="btn big primary" id="btn-create">방 만들기</button>
+      <div class="or"><span>또는 코드로 입장</span></div>
+      <form id="join-form" class="row">
+        <input id="code-input" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="btn primary" type="submit">입장</button>
+      </form>
+      <p class="hint" id="online-msg"></p>
+    </div>
+  </section>
+
+  <!-- 로비 -->
+  <section id="scr-lobby" class="screen">
+    <div class="card wide" id="lobby-root"></div>
+  </section>
+
+  <!-- 게임 -->
+  <section id="scr-game" class="screen">
+    <div class="game" id="game-root">
+      <header class="topbar">
+        <button class="link" id="btn-leave">← 나가기</button>
+        <div class="roomtag" id="roomtag"></div>
+      </header>
+      <div class="status" id="status"></div>
+      <div class="layout">
+        <div class="boardWrap" id="boardWrap">
+          <svg id="board" viewBox="0 0 660 660" role="img" aria-label="윷판"></svg>
+          <div class="banner" id="banner"></div>
+          <div class="toast-big" id="toastBig"></div>
+        </div>
+        <aside class="side">
+          <div id="sides"></div>
+          <div class="panel ctrl">
+            <div class="panel-title">윷 결과</div>
+            <div id="chips" class="chips"></div>
+            <button class="btn big primary" id="btn-throw">윷 던지기</button>
+          </div>
+          <div class="panel logpanel">
+            <div class="panel-title">기록</div>
+            <ul id="log"></ul>
+          </div>
+        </aside>
+      </div>
+      <div class="overlay" id="overItem" hidden>
+        <div class="card">
+          <div class="trophy">🏆</div>
+          <h2 id="overText"></h2>
+          <button class="btn primary" id="btn-lobby">로비로</button>
+          <p class="hint" id="overHint"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="toast"></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
